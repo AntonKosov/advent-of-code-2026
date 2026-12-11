@@ -26,6 +26,10 @@ func (v Vector2[T]) Mul(scalar T) Vector2[T] {
 	return NewVector2(v.X*scalar, v.Y*scalar)
 }
 
+func (v Vector2[T]) Div(scalar T) Vector2[T] {
+	return NewVector2(v.X/scalar, v.Y/scalar)
+}
+
 func (v Vector2[T]) ManhattanDst(v2 Vector2[T]) T {
 	return Abs(v.X-v2.X) + Abs(v.Y-v2.Y)
 }
