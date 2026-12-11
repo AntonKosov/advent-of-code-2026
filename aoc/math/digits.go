@@ -1,6 +1,6 @@
 package math
 
-func CountDigits[T Numbers](num T) int {
+func CountDigits[T IntNumbers](num T) int {
 	count := 0
 	for num != 0 {
 		num /= 10

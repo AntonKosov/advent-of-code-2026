@@ -1,6 +1,6 @@
 package math
 
-type Matrix2[T Numbers] [2][2]T
+type Matrix2[T IntNumbers | FloatNumbers] [2][2]T
 
 func (m Matrix2[T]) Mul(am Matrix2[T]) Matrix2[T] {
 	var result Matrix2[T]

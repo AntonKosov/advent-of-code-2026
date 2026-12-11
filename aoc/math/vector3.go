@@ -1,12 +1,12 @@
 package math
 
-type Vector3[T Numbers] struct {
+type Vector3[T IntNumbers] struct {
 	X T
 	Y T
 	Z T
 }
 
-func NewVector3[T Numbers](x, y, z T) Vector3[T] {
+func NewVector3[T IntNumbers](x, y, z T) Vector3[T] {
 	return Vector3[T]{X: x, Y: y, Z: z}
 }
 

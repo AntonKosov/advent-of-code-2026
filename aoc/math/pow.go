@@ -1,6 +1,6 @@
 package math
 
-func Pow[T Numbers](base T, power uint) T {
+func Pow[T IntNumbers](base T, power uint) T {
 	if power == 0 {
 		return 1
 	}

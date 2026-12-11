@@ -1,10 +1,14 @@
 package math
 
-type Numbers interface {
-	int8 | uint8 | int | uint16 | uint32 | int64 | uint64
+type IntNumbers interface {
+	~int8 | ~uint8 | ~int | ~uint16 | ~uint32 | ~int64 | ~uint64
 }
 
-func Abs[T Numbers](v T) T {
+type FloatNumbers interface {
+	~float32 | ~float64
+}
+
+func Abs[T IntNumbers | FloatNumbers](v T) T {
 	if v < 0 {
 		return -v
 	}
@@ -16,7 +20,7 @@ func Mod(a, b int) int {
 	return (a%b + b) % b
 }
 
-func Sign[T Numbers](v T) int {
+func Sign[T IntNumbers | FloatNumbers](v T) int {
 	if v == 0 {
 		return 0
 	}
@@ -28,7 +32,7 @@ func Sign[T Numbers](v T) int {
 	return 1
 }
 
-func GCD[T Numbers](nums ...T) T {
+func GCD[T IntNumbers](nums ...T) T {
 	if len(nums) < 2 {
 		panic("incorrect number of parameters")
 	}
@@ -45,7 +49,7 @@ func GCD[T Numbers](nums ...T) T {
 	return a
 }
 
-func LCM[T Numbers](nums ...T) T {
+func LCM[T IntNumbers](nums ...T) T {
 	if len(nums) < 2 {
 		panic("incorrect number of parameters")
 	}
@@ -58,7 +62,7 @@ func LCM[T Numbers](nums ...T) T {
 	return a * b / GCD(a, b)
 }
 
-func BitsCount[T Numbers](value T) int {
+func BitsCount[T IntNumbers](value T) int {
 	count := 0
 	for value != 0 {
 		count++

@@ -1,6 +1,6 @@
 package math
 
-func CountBits[T Numbers](value T) int {
+func CountBits[T IntNumbers](value T) int {
 	count := 0
 	for value != 0 {
 		count++

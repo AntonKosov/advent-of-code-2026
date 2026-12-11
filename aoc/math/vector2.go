@@ -5,12 +5,12 @@ import (
 	builtinmath "math"
 )
 
-type Vector2[T Numbers] struct {
+type Vector2[T IntNumbers | FloatNumbers] struct {
 	X T
 	Y T
 }
 
-func NewVector2[T Numbers](x, y T) Vector2[T] {
+func NewVector2[T IntNumbers | FloatNumbers](x, y T) Vector2[T] {
 	return Vector2[T]{X: x, Y: y}
 }
 
